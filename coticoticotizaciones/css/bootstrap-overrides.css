@@ -1,0 +1,29 @@
+.accordion .accordion-button {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.accordion .accordion-item {
+  border: none;
+}
+
+.form-control:focus {
+  box-shadow: none;
+  border-color: black;
+}
+
+#notes-field {
+  min-height: 3rem;
+  height: auto;
+  overflow-y: hidden;
+  resize: none;
+}
+
+.custom-popover .popover-body {
+  padding: 0.8rem 1rem;
+}
+
+.btn.btn-outline-secondary.btn-sm.w-100.h-100.rounded-0:focus-visible {
+  box-shadow: none;
+  border: none;
+}

@@ -1,0 +1,318 @@
+import { createSelectedProductRow } from "./createSelectedProductRow.js";
+import { insertElementIntoContainer } from "../helpers/insertElementIntoContainer.js";
+import { updateTotals } from "../helpers/updateTotals.js";
+
+export function createProductCardElement(productData) {
+  const cardDiv = document.createElement("div");
+  cardDiv.classList.add("card", "border", "border-light-subtle", "rounded-4", "shadow-sm", "mb-2");
+  cardDiv.dataset.ref = "product-card";
+  cardDiv.dataset.productFullName = `${productData.productName} ${productData.economicQualityName} ${productData.highQualityName}`;
+
+  const cardBody = document.createElement("div");
+  cardBody.classList.add("card-body", "p-2");
+
+  const inputGroup = document.createElement("div");
+  inputGroup.classList.add("input-group", "input-group-sm", "mb-2");
+
+  const addButton = document.createElement("button");
+  addButton.setAttribute("type", "button");
+  addButton.setAttribute("title", "Agregar");
+  addButton.classList.add("btn", "btn-outline-success", "rounded-start-3", "add-product-btn");
+
+  const addIcon = document.createElement("i");
+  addIcon.classList.add("bi", "bi-plus-lg");
+  addButton.appendChild(addIcon);
+
+  const deleteButton = document.createElement("button");
+  deleteButton.setAttribute("type", "button");
+  deleteButton.classList.add("btn", "btn-outline-danger", "remove-product-btn");
+
+  const trashIcon = document.createElement("i");
+  trashIcon.classList.add("bi", "bi-trash");
+  deleteButton.appendChild(trashIcon);
+
+  const quantityInput = document.createElement("input");
+  quantityInput.setAttribute("type", "number");
+  quantityInput.setAttribute("min", "1");
+  quantityInput.setAttribute("value", "1");
+  quantityInput.setAttribute("autocomplete", "off");
+  quantityInput.classList.add("form-control", "rounded-end-3", "text-center", "quantity-input");
+
+  inputGroup.appendChild(addButton);
+  inputGroup.appendChild(deleteButton);
+  inputGroup.appendChild(quantityInput);
+
+  const productNameSpan = document.createElement("span");
+  productNameSpan.classList.add("form-label", "small", "fw-semibold", "mb-2", "d-block", "text-break", "text-wrap", "w-100", "product-name", "search");
+  productNameSpan.textContent = productData.productName;
+
+  const qualitiesRow = document.createElement("div");
+  qualitiesRow.classList.add("row", "g-2");
+
+  const econCol = document.createElement("div");
+  econCol.classList.add("col-6");
+
+  const econCard = document.createElement("div");
+  econCard.classList.add("card", "border-0", "bg-light-subtle", "h-100");
+
+  const econCardBody = document.createElement("div");
+  econCardBody.classList.add("card-body", "p-2");
+
+  const econHeader = document.createElement("div");
+  econHeader.classList.add("d-flex", "justify-content-between", "align-items-center", "mb-1");
+
+  const econLabel = document.createElement("small");
+  econLabel.classList.add("fw-bold", "text-success");
+  econLabel.textContent = "ECON";
+
+  const econCheckbox = document.createElement("input");
+  econCheckbox.setAttribute("type", "checkbox");
+  econCheckbox.checked = true;
+  econCheckbox.classList.add("form-check-input", "m-0", "product-quality-checkbox");
+
+  econHeader.appendChild(econLabel);
+  econHeader.appendChild(econCheckbox);
+
+  const econDetails = document.createElement("div");
+
+  const econPrice = document.createElement("small");
+  econPrice.classList.add("fw-semibold", "text-dark", "price");
+  econPrice.dataset.price = productData.economicQualityPrice;
+  econPrice.textContent = `$${productData.economicQualityPrice}`;
+
+  const econName = document.createElement("div");
+  econName.classList.add("small", "text-muted", "text-break", "text-wrap", "w-100", "qualityName", "search");
+  econName.textContent = productData.economicQualityName;
+
+  econDetails.appendChild(econPrice);
+  econDetails.appendChild(econName);
+
+  econCardBody.appendChild(econHeader);
+  econCardBody.appendChild(econDetails);
+  econCard.appendChild(econCardBody);
+  econCol.appendChild(econCard);
+
+  const highCol = document.createElement("div");
+  highCol.classList.add("col-6");
+
+  const highCard = document.createElement("div");
+  highCard.classList.add("card", "border-0", "bg-light-subtle", "h-100");
+
+  const highCardBody = document.createElement("div");
+  highCardBody.classList.add("card-body", "p-2");
+
+  const highHeader = document.createElement("div");
+  highHeader.classList.add("d-flex", "justify-content-between", "align-items-center", "mb-1");
+
+  const highLabel = document.createElement("small");
+  highLabel.classList.add("fw-bold", "text-primary");
+  highLabel.textContent = "ALTA";
+
+  const highCheckbox = document.createElement("input");
+  highCheckbox.setAttribute("type", "checkbox");
+  highCheckbox.checked = true;
+  highCheckbox.classList.add("form-check-input", "m-0", "product-quality-checkbox");
+
+  highHeader.appendChild(highLabel);
+  highHeader.appendChild(highCheckbox);
+
+  const highDetails = document.createElement("div");
+
+  const highPrice = document.createElement("small");
+  highPrice.classList.add("fw-semibold", "text-dark", "price");
+  highPrice.dataset.price = productData.highQualityPrice;
+  highPrice.textContent = `$${productData.highQualityPrice}`;
+
+  const highName = document.createElement("div");
+  highName.classList.add("small", "text-muted", "text-break", "text-wrap", "w-100", "qualityName", "search");
+  highName.textContent = productData.highQualityName;
+
+  function handleAddProduct() {
+    let quantity = parseInt(quantityInput.value, 10);
+    if (isNaN(quantity) || quantity < 1) {
+      quantity = 1;
+      quantityInput.value = "1";
+    }
+
+    let economicQualityName, economicQualityPrice, highQualityName, highQualityPrice;
+
+    if (econCheckbox.checked && !highCheckbox.checked) {
+      economicQualityName = econName.textContent;
+      economicQualityPrice = Number(econPrice.dataset.price);
+      highQualityName = econName.textContent;
+      highQualityPrice = Number(econPrice.dataset.price);
+    } else if (!econCheckbox.checked && highCheckbox.checked) {
+      economicQualityName = highName.textContent;
+      economicQualityPrice = Number(highPrice.dataset.price);
+      highQualityName = highName.textContent;
+      highQualityPrice = Number(highPrice.dataset.price);
+    } else {
+      economicQualityName = econName.textContent;
+      economicQualityPrice = Number(econPrice.dataset.price);
+      highQualityName = highName.textContent;
+      highQualityPrice = Number(highPrice.dataset.price);
+    }
+
+    const actualProductData = {
+      productName: productNameSpan.textContent,
+      economicQualityName,
+      economicQualityPrice,
+      highQualityName,
+      highQualityPrice,
+      quantity,
+      econCheckboxChecked: econCheckbox.checked,
+      highCheckboxChecked: highCheckbox.checked,
+    };
+
+    quantityInput.value = 1;
+    addProductToSelectedProducts(actualProductData);
+  }
+
+  deleteButton.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (deleteButton._popoverInstance) return;
+
+    const popoverContent = document.createElement("div");
+    popoverContent.className = "text-center";
+    popoverContent.innerHTML = `
+      <div class="mb-2">¿Eliminar producto?</div>
+      <div class="d-flex w-100 gap-1">
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-danger w-50 p-0"
+          data-action="confirm"
+        >
+          Sí
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm btn-outline-secondary w-50 p-0"
+          data-action="cancel"
+        >
+          No
+        </button>
+      </div>
+    `;
+
+    const popover = new bootstrap.Popover(deleteButton, {
+      content: popoverContent,
+      html: true,
+      placement: "top",
+      trigger: "manual",
+      customClass: "shadow-sm rounded-4 custom-popover",
+    });
+
+    popover.show();
+    deleteButton._popoverInstance = popover;
+
+    popoverContent.querySelector('[data-action="confirm"]').addEventListener("click", () => {
+      cardDiv.classList.add("card-exit-animate");
+
+      cardDiv.addEventListener("animationend", function handler(e) {
+        if (e.animationName === "cardRemove") {
+          cardDiv.remove();
+          removeProductFromLocalStorage(productData.productName);
+          popover.hide();
+          deleteButton._popoverInstance = null;
+          cardDiv.removeEventListener("animationend", handler);
+        }
+      });
+    });
+
+    popoverContent.querySelector('[data-action="cancel"]').addEventListener("click", () => {
+      popover.hide();
+      deleteButton._popoverInstance = null;
+    });
+
+    // Cerrar el popover si se hace click fuera
+    document.addEventListener("mousedown", function handler(ev) {
+      if (!deleteButton.contains(ev.target) && !popoverContent.contains(ev.target)) {
+        popover.hide();
+        deleteButton._popoverInstance = null;
+        document.removeEventListener("mousedown", handler);
+      }
+    });
+  });
+
+  addButton.addEventListener("click", handleAddProduct);
+
+  quantityInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      handleAddProduct();
+    }
+  });
+
+  quantityInput.addEventListener("input", () => {
+    let value = quantityInput.value.replace(/\D/g, "");
+    value = value.replace(/^0+/, "");
+    quantityInput.value = value;
+  });
+
+  quantityInput.addEventListener("blur", () => {
+    if (quantityInput.value === "") {
+      quantityInput.value = "1";
+    }
+  });
+
+  highDetails.appendChild(highPrice);
+  highDetails.appendChild(highName);
+
+  highCardBody.appendChild(highHeader);
+  highCardBody.appendChild(highDetails);
+  highCard.appendChild(highCardBody);
+  highCol.appendChild(highCard);
+
+  qualitiesRow.appendChild(econCol);
+  qualitiesRow.appendChild(highCol);
+
+  cardBody.appendChild(inputGroup);
+  cardBody.appendChild(productNameSpan);
+  cardBody.appendChild(qualitiesRow);
+
+  cardDiv.appendChild(cardBody);
+
+  econCheckbox.addEventListener("change", () => {
+    ensureAtLeastOneChecked(econCheckbox, highCheckbox);
+  });
+
+  highCheckbox.addEventListener("change", () => {
+    ensureAtLeastOneChecked(highCheckbox, econCheckbox);
+  });
+
+  return cardDiv;
+}
+
+function ensureAtLeastOneChecked(changedCheckbox, otherCheckbox) {
+  if (!changedCheckbox.checked && !otherCheckbox.checked) {
+    changedCheckbox.checked = true;
+  }
+}
+
+function addProductToSelectedProducts(productData) {
+  const selectedProductRow = createSelectedProductRow(productData);
+  insertElementIntoContainer(selectedProductRow, document.getElementById("products-body"));
+  selectedProductRow.scrollIntoView({ block: "center", behavior: "smooth" });
+
+  const selectedProductQuantity = document.getElementById("selected-product-quantity");
+  selectedProductQuantity.innerHTML = Number(selectedProductQuantity.innerHTML) + 1;
+
+  const tds = Array.from(selectedProductRow.querySelectorAll("td"));
+  tds.forEach((td) => {
+    td.classList.add("td-combined-animate");
+    td.addEventListener("animationend", function cleanup(e) {
+      if (e.animationName === "popIn" || e.animationName === "td-flash-bg") {
+        td.classList.remove("td-combined-animate", "td-pop-in", "td-flash-animate");
+        td.removeEventListener("animationend", cleanup);
+      }
+    });
+  });
+
+  updateTotals(productData.economicQualityPrice * productData.quantity, productData.highQualityPrice * productData.quantity);
+}
+
+function removeProductFromLocalStorage(productName) {
+  const key = "availableProducts";
+  const products = JSON.parse(localStorage.getItem(key)) || [];
+  const updatedProducts = products.filter((p) => p.productName !== productName);
+  localStorage.setItem(key, JSON.stringify(updatedProducts));
+}

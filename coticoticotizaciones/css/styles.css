@@ -1,0 +1,106 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  -webkit-text-size-adjust: 100%;
+}
+
+.custom-full-height {
+  height: 100vh;
+}
+
+.custom-full-size {
+  height: 100%;
+  min-height: 0;
+}
+
+.custom-scroll-area {
+  flex-grow: 1;
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+textarea {
+  resize: none;
+}
+
+div.form-floating > textarea {
+  font-size: 0.8em;
+}
+
+table input[type="number"] {
+  text-align: center;
+}
+
+.custom-table-fixed {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.custom-th-5 {
+  width: 5%;
+}
+
+.custom-th-25 {
+  width: 25%;
+}
+
+.custom-th-35 {
+  width: 35%;
+}
+
+.invisibleThead {
+  visibility: collapse;
+  height: 0;
+  padding: 0;
+  margin: 0;
+  line-height: 0;
+}
+
+.custom-sticky-shadow {
+  box-shadow: 0 -8px 0 #fff;
+}
+
+.custom-max-width {
+  max-width: 100px;
+}
+
+.custom-break-word {
+  word-break: break-all;
+}
+
+.cursor-grab {
+  cursor: grab;
+}
+
+main.col-9,
+main.col-12 {
+  transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+aside.col-3 {
+  transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1), width 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(0);
+  opacity: 1;
+}
+
+aside.col-3.aside-hidden {
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+#toggle-aside-btn {
+  transition: left 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
